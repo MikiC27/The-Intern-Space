@@ -6,8 +6,8 @@
 <title>The Intern Space | Detroit Accounting & Finance</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap">
 <style>
-[hidden]{display:none!important}
-:root{color-scheme:dark;--bg:#2a2e37;--paper:#2f333d;--card:#343944;--ink:#f3f4f7;--muted:#b4b9c6;--rule:#434958;--acc:#8fb0ff;--acc-ink:#10131a;--tint:#3b4560;--tint-ink:#c3d3ff;--green:#a9c2ff;--green-ink:#10131a;--warn:#ff8f7e;--warn-ink:#2a0d08}
+:root{color-scheme:dark;--bg:#2a2e37;--paper:#2f333d;--card:#343944;--ink:#f3f4f7;--muted:#b4b9c6;--rule:#434958;--acc:#8fb0ff;--acc-ink:#10131a;--tint:#3b4560;--tint-ink:#c3d3ff;--green:#a9c2ff;--green-ink:#10131a;--warn:#ff8f7e;--warn-ink:#2a0d08;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
@@ -79,9 +79,6 @@ main{padding-top:18px}
 .row{grid-template-columns:40px minmax(0,1fr);padding:16px;gap:4px 14px}.mono{width:40px;height:40px;font-size:14px;border-radius:10px}.row h2{font-size:18px}
 .due{grid-column:2;align-items:flex-start;text-align:left;min-width:0;margin-top:6px}.act{justify-content:flex-start}.row details{grid-column:2}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
-body{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-#authbar{padding:6px 18px;margin:0 0 16px}#authbar summary{cursor:pointer;min-height:44px;display:flex;align-items:center;gap:4px 10px;flex-wrap:wrap;list-style:none}#authbar summary::-webkit-details-marker{display:none}
-#authbar summary b{color:var(--green);font-weight:600;text-decoration:underline}#authbar .row2{padding:8px 0 12px}#authbar>span{overflow-wrap:anywhere}
 </style>
 </head>
 <body>
@@ -89,7 +86,7 @@ body{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset
 <div class="top"><div class="brand"><span class="mark" aria-hidden="true">IS</span><span><b>The Intern Space</b><small>Metro Detroit &middot; Accounting &amp; finance</small></span></div></div>
 <h1>Find your accounting &amp; finance internship before the deadline passes.</h1>
 <p class="lede">Open and upcoming postings for students in Metro Detroit and Michigan, free and in one list. Filter by city, class year and the area you want to work in.</p>
-<p class="src">Listings collected from the firms' own career pages on December 18, 2026. Dates and eligibility can change, so always confirm on the posting before you apply.</p>
+<p class="src">Listings collected from the firms' own career pages on December 24, 2026. Dates and eligibility can change, so always confirm on the posting before you apply.</p>
 <nav class="tabs" role="tablist"><button role="tab" data-t="list" aria-selected="true">Internships</button><button role="tab" data-t="involved" aria-selected="false">Get involved on campus</button><button role="tab" data-t="qa" aria-selected="false">Ask a question</button><button role="tab" data-t="about" aria-selected="false">About</button></nav>
 </div></header>
 <main>
@@ -100,7 +97,7 @@ body{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset
 <label>City<select id="city"><option value="">All cities</option></select></label>
 <label>Class year<select id="year"><option value="">Any year</option><option>Freshman</option><option>Sophomore</option><option>Junior</option><option>Senior</option><option>Graduate</option></select></label>
 <label>Interest<select id="int"><option value="">All areas</option></select></label>
-<label>Sort by<select id="sort"><option value="due">Closing soonest</option><option value="open">Opening soonest</option><option value="firm">Firm (A–Z)</option></select></label>
+<label>Sort by<select id="sort"><option value="due">Closing soonest</option><option value="open">Opening soonest</option></select></label>
 </section>
 <div class="bar">
 <span id="count" aria-live="polite"></span>
@@ -135,6 +132,7 @@ body{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset
 <div class="item"><h3>Dauch (formerly American Axle)</h3><p>The Accounts Payable and Accounts Receivable co-op postings we listed are no longer available.</p></div>
 <div class="item"><h3>Polk</h3><p>The winter internship is no longer listed on their careers page. Check back later.</p></div>
 <div class="item"><h3>Amrize</h3><p>The Finance Intern posting in Dundee has been filled.</p></div>
+<div class="item"><h3>United Wholesale Mortgage (UWM)</h3><p>Their internship links now lead to the UWM careers home page. Check UWM's careers site for 2027 internships.</p></div>
 <div class="item"><h3>EY</h3><p>No specific posting listed yet. Check EY's student job board for openings.</p><p class="fine"><a href="https://studentjobs.ey.com" target="_blank" rel="noopener noreferrer">studentjobs.ey.com</a></p></div>
 </details>
 <div class="box alerts"><h2>Get deadline alerts</h2><p class="fine" id="almsg">Tell us what you want and we will remind you before matching postings close.</p>
@@ -222,7 +220,7 @@ function makeDb(sb){
         bar.appendChild(t("span","Signed in as "+email+(isAdmin?" (moderator)":"")+". "));
         var o=t("button","Sign out","link");o.onclick=function(){sb.auth.signOut().then(function(){location.reload()})};bar.appendChild(o);if(adminErr)bar.appendChild(t("p","Moderator check failed: "+adminErr,"fine"));return;
       }
-      var dt=t("details"),sm=t("summary");sm.appendChild(t("b","Sign in"));sm.appendChild(t("span","to ask questions, report errors or get deadline alerts. Browsing needs no account.","fine"));dt.appendChild(sm);bar.appendChild(dt);
+      bar.appendChild(t("p","Sign in to ask questions, report errors or sign up for deadline alerts. You can browse listings without signing in.","fine"));
       var row=t("div","","row2");
       var g=t("button","Continue with Google","btn");
       g.onclick=function(){sb.auth.signInWithOAuth({provider:"google",options:{redirectTo:location.origin+location.pathname}})};
@@ -231,7 +229,7 @@ function makeDb(sb){
       b.onclick=async function(){var v=inp.value.trim();if(!/^\S+@\S+\.\S+$/.test(v)){msg.textContent="Enter a valid email address.";return}
         var r=await sb.auth.signInWithOtp({email:v,options:{emailRedirectTo:location.origin+location.pathname}});
         msg.textContent=r.error?"Could not send the link. Try Google sign-in or try again later.":"Check your email for the sign-in link."};
-      row.appendChild(g);row.appendChild(lab);row.appendChild(b);dt.appendChild(row);dt.appendChild(msg);
+      row.appendChild(g);row.appendChild(lab);row.appendChild(b);bar.appendChild(row);bar.appendChild(msg);
     });
   }
   main.insertBefore(bar,main.firstChild);draw();
@@ -264,8 +262,6 @@ var REAL=[
 ["General Motors", "2027 Summer Intern - Business Operations & Cost Optimization (Cadillac Racing Program Management)", "Milford", "Corporate finance", [], "2026-11-24", "", "https://search-careers.gm.com/en/jobs/jr-202619989/2027-summer-intern-business-operations-cost-optimization-cadillac-racing-program-management/"],
 ["Little Caesars (Ilitch Companies)", "2027 Collegiate Internships", "Detroit", "Corporate finance", [], "", "", "https://ilitch.wd5.myworkdayjobs.com/LC/job/Detroit-MI/XMLNAME-2027-Collegiate-Internships_R9403", "Part-time. Covers several teams, including accounting and finance."],
 ["Rehmann", "Audit/Tax Internship (2027)", "Ann Arbor", "Audit / Tax", [], "", "", "https://rehmann.wd108.myworkdayjobs.com/en-us/rehmann_external_career_site/job/audit-tax-internship-ann-arbor--2027-_r-100536"],
-["United Wholesale Mortgage (UWM)", "2027 Corporate Finance Summer Internship Program", "Pontiac", "Corporate finance", [], "", "", "https://careers-uwmcareers.icims.com/jobs/15909/2027-corporate-finance-summer-internship-program/job", "Posted for spring 2027 graduates."],
-["United Wholesale Mortgage (UWM)", "2027 Underwriting and Risk Summer Internship Program", "Pontiac", "Corporate finance", [], "", "", "https://careers-uwmcareers.icims.com/jobs/15901/2027-underwriting-and-risk-summer-internship-program/job"],
 ["DTE Energy", "Undergrad Summer Analyst - Corporate Strategy", "Detroit", "Corporate finance", [], "", "", "https://careers.dteenergy.com/job/Detroit-Undergrad-Summer-Analyst-Corp-Strategy-MI-48201/1439117800/"],
 ["DTE Energy", "Summer Associate - Corporate Strategy", "Detroit", "Corporate finance", [], "", "", "https://careers.dteenergy.com/job/Detroit-Summer-Associate-Corporate-Strategy-MI-48201/1439118300/"],
 ["Barton Malow", "Risk Management Intern", "Southfield", "Corporate finance", [], "", "", "https://careers.bartonmalow.com/job/Southfield-Risk-Management-Intern-Mich/1447003500/"],
@@ -276,7 +272,6 @@ var REAL=[
 ["Hantz Group", "Tax Intern", "Romeo", "Tax", [], "", "", "https://hantzgroup.applytojob.com/apply/eAhh2QTMsI/Tax-Intern"],
 ["Hantz Group", "Tax Intern", "Davison", "Tax", [], "", "", "https://hantzgroup.applytojob.com/apply/j4nahj6DtC/Tax-Intern"],
 ["Plante Moran", "2027 Audit or Tax Japanese Business Services Intern", "Detroit", "Audit / Tax", [], "", "", "https://careers.plantemoran.com/2027-audit-or-tax-japanese-business-services-intern/job/F950A742B42D426DF5CC6011D93722EB", "Applications are ongoing."],
-["Plante Moran", "2027 State and Local Tax (SALT) Intern", "Ann Arbor / Auburn Hills / Detroit / East Lansing / Flint / Grand Rapids / Kalamazoo / Macomb / Southfield / Traverse City", "Tax", [], "", "", "https://careers.plantemoran.com/2027-state-and-local-tax-salt-intern/job/522BF8189CE88545192E0E5E24F19A57", "Applications are ongoing."],
 ["Plante Moran (Plante Moran Corporate Finance)", "2028 PMCF Investment Banking Summer Analyst", "Southfield / Grand Rapids", "Investment banking", [], "", "", "https://careers.plantemoran.com/2028-pmcf-investment-banking-summer-analyst/job/5D09743DBC3361E0D3146AD852E4B961", "Plante Moran's investment banking affiliate."],
 ["Plante Moran", "2028 International Tax Services Intern", "Ann Arbor / Auburn Hills / Detroit / East Lansing / Flint / Grand Rapids / Kalamazoo / Macomb / Southfield / Traverse City", "Tax", [], "", "", "https://careers.plantemoran.com/2028-international-tax-services-intern/job/72344B4D45031DB3BC003F09C3C560A3", "Applications are ongoing."],
 ["Plante Moran", "2028 National Tax Office & Transactional Specialist Intern", "Ann Arbor / Auburn Hills / Detroit / East Lansing / Flint / Grand Rapids / Kalamazoo / Macomb / Southfield / Traverse City", "Tax", [], "", "", "https://careers.plantemoran.com/2028-national-tax-office-transactional-specialist-intern/job/44377FECC966D368FCA9BCE4A06A3799", "Applications are ongoing."],
@@ -291,7 +286,12 @@ var REAL=[
 ["DTE Energy", "Summer Student 2027 - Southeast Michigan (All Majors)", "Detroit", "Corporate finance", [], "", "", "https://careers.dteenergy.com/job/Detroit-Summer-Student-2027-Southeast-Michigan-%28All-Majors%29-MI-48201/1454633600/", "Open to all majors."],
 ["Rehmann", "Audit/Tax Internship (2027)", "Detroit", "Audit / Tax", [], "", "", "https://rehmann.wd108.myworkdayjobs.com/en-US/Rehmann_External_Career_Site/job/Audit-Tax-Internship-Detroit--2027-_R-100537"],
 ["Aptiv", "Finance Intern", "Troy", "Corporate finance", [], "", "", "https://www.aptiv.com/en/jobs/search/open-positions/J000704404"],
-["Little Caesars (Ilitch Companies)", "Finance Intern (FP&A)", "Detroit", "Corporate finance", [], "", "", "https://ilitch.wd5.myworkdayjobs.com/en-US/LC/job/Finance-Intern_R9740", "Part-time."]
+["Little Caesars (Ilitch Companies)", "Finance Intern (FP&A)", "Detroit", "Corporate finance", [], "", "", "https://ilitch.wd5.myworkdayjobs.com/en-US/LC/job/Finance-Intern_R9740", "Part-time."],
+["Little Caesars (Ilitch Companies)", "Compliance & Audit Intern", "Detroit", "Audit", [], "", "", "https://ilitch.wd5.myworkdayjobs.com/LC/job/Compliance---Audit-Intern_R9732", "Part-time."],
+["Niles Enterprises", "Finance Intern", "Fenton", "Corporate finance", [], "", "", "https://niles-hff.viewpointforcloud.com/careers/jobdetails/7f0d688f-bee7-4868-b8fa-dcf99943fabb", "Niles Industrial Coatings and Construction Services."],
+["Niles Enterprises", "Accounting Intern", "Fenton", "Accounting", [], "", "", "https://niles-hff.viewpointforcloud.com/careers/jobdetails/ffb3c4f8-8d80-4697-b285-2a02942c7e5e", "Niles Industrial Coatings and Construction Services."],
+["Padnos", "Business Analyst Intern (FP&A)", "Livonia", "FP&A", [], "", "", "https://jobs.dayforcehcm.com/en-US/padnos/candidateportal/jobs/8692"],
+["Weldaloy Specialty Forgings", "Financial Analyst Intern", "Warren", "FP&A", [], "", "", "https://weldaloy-specialty-forgings.breezy.hr/p/99ccc2db0ec5-financial-analyst-intern", "Part-time."]
 ];
 var OUT=["Atlanta","Chicago","Indianapolis","Akron","Cleveland","Racine"];
 function parts(s){return s.split(" / ")}
@@ -302,21 +302,19 @@ function load(k,d){try{var v=localStorage.getItem(k);return v?JSON.parse(v):d}ca
 var GUIDE={"Audit":["Apply early: audit firms often fill summer seats in the fall.","Show your accounting GPA and any intermediate accounting coursework.","Ask your career center to review a one-page résumé.","Prepare for behavioral questions about teamwork and attention to detail.","Send a thank-you email within 24 hours of every interview."],"Tax":["Highlight tax coursework or VITA volunteer experience.","Apply early: tax interns are often hired before busy season.","Ask a tax professional about their work in an informational chat.","Prepare to explain why you like tax research and detail work.","Follow up after interviews with a short thank-you email."],"Advisory":["Lead with problem-solving examples from class projects or clubs.","Practice a short case: structure the problem out loud.","Show comfort with Excel and presenting to groups.","Connect with alumni at the firm before you apply.","Tailor each résumé to the service line."],"Corporate finance":["Show Excel skills and any modeling or valuation coursework.","Learn the company's products and recent earnings news.","Prepare to walk through a project where you used numbers to decide something.","Apply to several companies, since postings open on different schedules.","Ask about rotations or team placement in your interview."],"FP&A":["Show Excel strength: lookups, pivots and basic forecasting.","Explain a budget or variance analysis you have done, even for a club.","Read how the company makes money before the interview.","Ask what planning cycle you would support.","Follow up with a thank-you email."],"Investment banking":["Start networking early: banks recruit far ahead of other fields.","Learn accounting basics, valuation and the three financial statements.","Practice common technical and fit questions aloud.","Join a finance or investing club and get a leadership role.","Keep a tracker of contacts, applications and deadlines."]};
 var INTS=flat(3);GUIDE.Accounting=["Show your accounting coursework and GPA clearly on a one-page résumé.","Highlight Excel skills and any accounting software you have used.","Read the posting closely and match your résumé to its listed duties.","Prepare examples of accuracy, deadlines and teamwork for interviews.","Send a short thank-you email after each interview."];GUIDE["Banking & wealth"]=["Learn the basics of financial statements, interest rates and client service before you apply.","Show Excel skills and any finance or economics coursework.","Prepare to explain why you want a client-facing or credit role.","Ask about the program length and what training is included.","Send a short thank-you email after each interview."];GUIDE["Business development"]=["Show how you communicate and work with people, using class or club examples.","Learn what the company sells and who its customers are.","Prepare a short example of a time you persuaded or organized a group.","Send a short thank-you email after each interview."];
 var saved={};try{saved=JSON.parse(localStorage.getItem("ll-saved")||"{}")}catch(e){}
-Object.keys(saved).forEach(function(f){if(f.indexOf("|")<0){D.forEach(function(r){if(r[0]===f)saved[key(r)]=true});delete saved[f]}});try{localStorage.setItem("ll-saved",JSON.stringify(saved))}catch(e){}
 function uniq(i){return D.map(function(r){return r[i]}).filter(function(v,k,a){return a.indexOf(v)===k}).sort()}
 flat(2).forEach(function(c){$("city").add(new Option(c,c))});
 flat(3).forEach(function(c){$("int").add(new Option(c,c))});
-function key(r){return r[0]+"|"+r[1]+"|"+r[2]}
 function ini(f){var w=f.replace(/\(.*?\)/g,"").split(/[\s-]+/).filter(function(x){return /^[A-Za-z]/.test(x)});if(!w.length)return "?";if(/^[A-Z]{2,4}$/.test(w[0]))return w[0];return (w.length>1?w[0][0]+w[1][0]:w[0][0]).toUpperCase()}
 function days(s){return Math.round((new Date(s+"T00:00:00")-TODAY)/864e5)}
 function fmt(s){return new Date(s+"T00:00:00").toLocaleDateString("en-US",{month:"short",day:"numeric",year:"numeric"})}
 function render(){
  var q=$("q").value.toLowerCase(),c=$("city").value,y=$("year").value,t=$("int").value,s=$("saved").checked;
  var rows=D.filter(function(r){
-  return (!r[6]||days(r[6])>=0)&&(!q||(r[0]+" "+r[1]).toLowerCase().indexOf(q)>-1)&&(!c||parts(r[2]).indexOf(c)>-1)&&(!y||!r[4].length||r[4].indexOf(y)>-1)&&(!t||parts(r[3]).indexOf(t)>-1)&&(!$("mi").checked||parts(r[2]).some(function(x){return OUT.indexOf(x)<0}))&&(!s||saved[key(r)]);
+  return (!r[6]||days(r[6])>=0)&&(!q||(r[0]+" "+r[1]).toLowerCase().indexOf(q)>-1)&&(!c||parts(r[2]).indexOf(c)>-1)&&(!y||!r[4].length||r[4].indexOf(y)>-1)&&(!t||parts(r[3]).indexOf(t)>-1)&&(!$("mi").checked||parts(r[2]).some(function(x){return OUT.indexOf(x)<0}))&&(!s||saved[r[0]]);
  });
- var sm0=$("sort").value,k=sm0==="due"?6:5;
- rows.sort(function(a,b){var x=sm0==="firm"?"":(a[k]||"9999"),y=sm0==="firm"?"":(b[k]||"9999");if(x!==y)return x<y?-1:1;return (a[0]+" "+a[1]).localeCompare(b[0]+" "+b[1])});
+ var k=$("sort").value==="due"?6:5;
+ rows.sort(function(a,b){return (a[k]||"9999")<(b[k]||"9999")?-1:1});
  $("count").textContent=rows.length+(rows.length===1?" listing":" listings");
  $("list").innerHTML=rows.length?"":'<li class="empty">No listings match. Clear a filter or two to see more.</li>';
  rows.forEach(function(r){
@@ -334,8 +332,8 @@ function render(){
   if(op<=0&&left<=7){b.className="soon"}
   li.querySelector("small").textContent=status;
   var act=li.querySelector(".act");
-  var sv=document.createElement("button");sv.className="sv";var sk=key(r);sv.setAttribute("aria-pressed",!!saved[sk]);sv.setAttribute("aria-label","Save "+r[1]+" at "+r[0]+", "+parts(r[2])[0]);sv.textContent=saved[sk]?"Saved":"Save";
-  sv.onclick=function(){saved[sk]=!saved[sk];if(!saved[sk])delete saved[sk];try{localStorage.setItem("ll-saved",JSON.stringify(saved))}catch(e){}render()};
+  var sv=document.createElement("button");sv.className="sv";sv.setAttribute("aria-pressed",!!saved[r[0]]);sv.textContent=saved[r[0]]?"Saved":"Save";
+  sv.onclick=function(){saved[r[0]]=!saved[r[0]];if(!saved[r[0]])delete saved[r[0]];try{localStorage.setItem("ll-saved",JSON.stringify(saved))}catch(e){}render()};
   var ap=document.createElement("a");ap.className="btn";ap.href="#apply";ap.textContent="Apply";
   if(r[7]){ap.href=r[7];ap.target="_blank";ap.rel="noopener"}act.appendChild(sv);act.appendChild(ap);
   var dt=document.createElement("details"),sm=document.createElement("summary"),ol=document.createElement("ol");sm.textContent="How to apply";dt.appendChild(sm);
@@ -464,7 +462,7 @@ function flab(){var n=["city","year","int"].filter(function(i){return $(i).value
 ft.onclick=function(){fs.classList.toggle("open");flab()};
 ["city","year","int"].forEach(function(i){$(i).addEventListener("input",flab)});$("reset").addEventListener("click",flab);flab();
 var nav=document.querySelector(".tabs");if(!nav)return;
-var NAME={list:"internships",involved:"get-involved",qa:"ask",rec:"recruiters",about:"about",add:"add-listing",rev:"review"},pending=null;
+var NAME={list:"internships",involved:"get-involved",qa:"ask",rec:"recruiters",about:"about",rev:"review"},pending=null;
 function all(){return [].slice.call(nav.querySelectorAll("button[role=tab]"))}
 function vis(){return all().filter(function(b){return !b.hidden})}
 function sync(){all().forEach(function(b){var t=b.dataset.t,p=document.getElementById("p-"+t);b.id="tab-"+t;b.tabIndex=b.getAttribute("aria-selected")==="true"?0:-1;if(p){b.setAttribute("aria-controls",p.id);p.setAttribute("role","tabpanel");p.setAttribute("aria-labelledby",b.id);p.tabIndex=0}})}
